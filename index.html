@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Jojo’s Little Montessori World</title>
+<meta name="claude:search" content="Game edukatif Montessori untuk anak usia 2 tahun dalam bahasa Indonesia. Anak bermain mengenal warna, benda, bentuk, berhitung, mencocokkan, memilah, puzzle, hewan, tubuh dan kegiatan sehari-hari dengan suara lembut. Tampilan pastel besar untuk iPad.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jojo"><meta name="theme-color" content="#fff4e0"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#fff7ea;--card:#fff;--ink:#5b4a6b;--p1:#ffd6e0;--p2:#cfe8ff;--p3:#d5ecd4;--p4:#e4d9ff;--p5:#fff2b3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2b2638;--card:#3b3550;--ink:#f4eaff}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Baloo 2","Nunito","Arial Rounded MT Bold",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden}
+#app{height:100%;display:flex;flex-direction:column;align-items:center;padding:10px 14px;gap:10px}
+.bar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.ib{width:64px;height:64px;border-radius:50%;font-size:30px;background:var(--p5);box-shadow:0 4px 0 rgba(0,0,0,.1)}
+.main{flex:1;width:100%;max-width:1000px;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.mascot{font-size:84px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+h1{font-size:clamp(22px,4vw,38px);margin:0;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;width:100%}
+.t{border-radius:30px;padding:16px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:20px;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.t b{font-size:60px;font-weight:400}
+.t:active,.card:active{transform:scale(.94)}
+.lv{display:flex;gap:10px;align-items:center}.lv button{min-width:64px;height:56px;border-radius:28px;background:var(--card);font-size:24px;box-shadow:0 4px 0 rgba(0,0,0,.1)}.lv .on{background:var(--p1)}
+.pr{font-size:clamp(24px,4.5vw,40px);font-weight:800;background:var(--card);border-radius:30px;padding:10px 24px;text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center}
+.card,.d,.z{background:var(--card);border-radius:28px;min-width:130px;min-height:130px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 rgba(0,0,0,.08);padding:8px}
+.card b,.d b,.z b,.ex b{font-size:84px;font-weight:400;line-height:1}
+.dot{display:block;width:90px;height:90px;border-radius:50%;border:4px solid rgba(0,0,0,.12)}
+svg{width:96px;height:96px}
+.d{touch-action:none;cursor:grab;z-index:2;position:relative}.d.up{z-index:9;box-shadow:0 14px 20px rgba(0,0,0,.2)}
+.z{background:transparent;border:4px dashed var(--p4);flex-direction:column;box-shadow:none;min-width:160px;min-height:150px;font-size:20px;font-weight:700;gap:2px}
+.z.ok{border-style:solid;background:var(--p3)}.z .m{display:inline-block}.z.ok .m b{font-size:52px}.z.ok .sh,.z.ok .lbl{display:none}
+.z.m2.ok .m b{font-size:84px}
+.sh b,.sh svg{filter:brightness(0);opacity:.22}
+.sl{width:56px;min-width:56px;min-height:112px;height:112px;padding:0;overflow:hidden;border-radius:0;gap:0}
+.hf{display:block;width:56px;height:112px;overflow:hidden}.hf b{display:block;width:112px;text-align:center;font-size:96px;line-height:112px}.hf.r b{margin-left:-56px}
+.pz{gap:0}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.pop{animation:pp .6s}@keyframes pp{50%{transform:scale(1.2) rotate(4deg);background:var(--p5)}}
+.msg{font-size:34px;font-weight:800;min-height:46px;text-align:center}
+.ex{background:var(--card);border-radius:24px;padding:10px;display:flex;flex-direction:column;align-items:center;font-size:18px;font-weight:700;min-width:120px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.big{font-size:70px;font-weight:800}
+.ov{position:fixed;inset:0;background:rgba(60,40,80,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
+.bx{background:var(--bg);border-radius:32px;padding:24px;max-width:520px;width:100%;max-height:90%;overflow:auto;display:flex;flex-direction:column;gap:12px;font-size:20px}
+.bt{padding:14px 26px;border-radius:26px;background:var(--p3);font-size:22px;font-weight:700}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),R=a=>a[Math.random()*a.length|0],SH=a=>[...a].sort(()=>Math.random()-.5);
+let S={lv:1,snd:1,st:{},log:[],sec:0};try{Object.assign(S,JSON.parse(localStorage.getItem('jj')||'{}'))}catch(e){}
+const sv=()=>{try{localStorage.setItem('jj',JSON.stringify(S))}catch(e){}};
+let vc=null;const vo=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^id/i.test(x.lang));vc=v.find(x=>/female|damayanti|gadis/i.test(x.name))||v[0]}catch(e){}};try{speechSynthesis.onvoiceschanged=vo;vo()}catch(e){}
+function say(t){if(!S.snd||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='id-ID';if(vc)u.voice=vc;u.rate=.8;u.pitch=1.3;speechSynthesis.speak(u)}catch(e){}}
+let AC;function chime(){if(!S.snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();[660,880,1100].forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.15,AC.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+i*.12+.25);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+i*.12);o.stop(AC.currentTime+i*.12+.3)})}catch(e){}}
+const PR=['Hebat!','Wah, pintar!','Kamu berhasil!','Bagus sekali!'],OP=['Coba lagi, Sayang.','Yuk, kita cari yang cocok.','Perhatikan gambarnya.'];
+const vis=(e,z)=>e[0]=='#'?`<i class=dot style="background:${e}"></i>`:e[0]=='<'?e:`<b${z?` style="font-size:${z}"`:''}>${e}</b>`;
+const svg=(b,c)=>`<svg viewBox="0 0 100 100" fill="${c}">${b}</svg>`;
+const SHP=[[svg('<circle cx=50 cy=50 r=42 />','#ff9ecb'),'lingkaran'],[svg('<polygon points="50,10 93,88 7,88"/>','#ffd966'),'segitiga'],[svg('<rect x=14 y=14 width=72 height=72 rx=6/>','#74b9ff'),'persegi'],[svg('<rect x=3 y=27 width=94 height=46 rx=6/>','#7bd88f'),'persegi panjang'],[svg('<polygon points="50,6 61,38 95,38 67,58 78,92 50,71 22,92 33,58 5,38 39,38"/>','#ffa94d'),'bintang'],[svg('<ellipse cx=50 cy=50 rx=46 ry=29/>','#b197fc'),'oval']];
+const COL=[['#ff6b6b','merah'],['#ffd966','kuning'],['#74b9ff','biru'],['#7bd88f','hijau'],['#ffa94d','oranye'],['#b197fc','ungu'],['#ff9ecb','pink'],['#444','hitam'],['#fff','putih']];
+const CI=[['🍎','apel','merah','#ff6b6b'],['🍌','pisang','kuning','#ffd966'],['🫐','blueberi','biru','#74b9ff'],['🥒','timun','hijau','#7bd88f'],['🍊','jeruk','oranye','#ffa94d'],['🍆','terong','ungu','#b197fc']];
+const FR=[['🍎','apel'],['🍌','pisang'],['🍇','anggur'],['🍊','jeruk'],['🍓','stroberi'],['🍉','semangka']],VG=[['🥕','wortel'],['🌽','jagung'],['🥦','brokoli'],['🍅','tomat'],['🥒','timun'],['🍆','terong']];
+const AN=[['🐶','anjing','guk guk'],['🐱','kucing','meong'],['🐮','sapi','mooo'],['🐔','ayam','kukuruyuk'],['🐑','domba','mbeek'],['🐸','katak','kwek kwek'],['🐘','gajah','tuuut'],['🦆','bebek','kwek kwek'],['🐷','babi','oink'],['🐴','kuda','ihiii']];
+const WT=[['🐟','ikan'],['🐙','gurita'],['🐳','paus'],['🐬','lumba-lumba']];
+const OB=[FR,VG,[['🚗','mobil'],['🚌','bus'],['🚲','sepeda'],['✈️','pesawat'],['🚂','kereta'],['🚢','kapal']],[['🥄','sendok'],['🍴','garpu'],['🍽️','piring'],['🥛','gelas'],['🍳','wajan'],['🍵','cangkir']],[['🛏️','kasur'],['🪑','kursi'],['🚪','pintu'],['💡','lampu'],['⏰','jam'],['📺','televisi']],[['👕','baju'],['👖','celana'],['🧦','kaos kaki'],['👟','sepatu'],['🧢','topi'],['🧥','jaket']],[['🧸','boneka'],['⚽','bola'],['🪁','layang-layang'],['🥁','drum'],['🎈','balon'],['🧩','puzzle']],[['🛁','bak mandi'],['🧼','sabun'],['🪥','sikat gigi'],['🚿','shower'],['🧻','tisu'],['🪞','cermin']]];
+const BD=[['👀','mata'],['👃','hidung'],['👂','telinga'],['👄','mulut'],['✋','tangan'],['🦶','kaki'],['🦷','gigi'],['👅','lidah'],['👶','adik bayi'],['👩','ibu'],['👨','ayah'],['👵','nenek'],['👴','kakek'],['👧','kakak']];
+const DY=[['🍽️','makan'],['😴','tidur'],['🛁','mandi'],['🪥','sikat gigi'],['👕','berpakaian'],['🚶','berjalan'],['📖','membaca'],['🧼','cuci tangan']];
+const PAIR=[['🪥','🧴','sikat gigi','pasta gigi'],['🥄','🍽️','sendok','piring'],['🔑','🔒','kunci','gembok'],['☂️','🌧️','payung','hujan'],['🐝','🍯','lebah','madu']];
+const MB=[['🐔','🐥','induk ayam','anak ayam'],['🐕','🐶','induk anjing','anak anjing'],['🐈','🐱','induk kucing','anak kucing']];
+const W=['satu','dua','tiga','empat','lima'];
+let cur=null,cat=null,mt;
+function show(p,b){$('.main').innerHTML=`<div class=pr id=pr>🔈 ${p}</div>${b}<div class=msg id=msg></div>`;$('#pr').onclick=()=>say(p)}
+function nxt(){cur=cat?R(G[cat]):cur;cur()}
+function win(el,x){chime();if(el)el.classList.add('pop');const m=R(PR);$('#msg').textContent='⭐ '+m;say((x?x+'! ':'')+m);S.st[cat]=(S.st[cat]||0)+1;S.log.unshift(new Date().toLocaleString('id-ID')+' – '+(cat||''));S.log=S.log.slice(0,10);sv();clearTimeout(mt);mt=setTimeout(nxt,2300)}
+function oops(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');const m=R(OP);$('#msg').textContent=m;say(m)}
+function pick(pool,pf){const c=SH(pool).slice(0,S.lv+1),t=R(c),p=pf(t);show(p[0],`<div class=row>${c.map((x,i)=>`<button class=card data-i=${i}>${vis(x[0])}</button>`).join('')}</div>`);say(p[1]||p[0]);document.querySelectorAll('.card').forEach(b=>b.onclick=()=>c[b.dataset.i]===t?win(b,p[2]):oops(b))}
+function dg(pt,zs,ds){show(pt,`<div class="row ${zs[0].c=='sl'?'pz':''}">${zs.map(z=>`<div class="z ${z.c||''}" data-k="${z.k}">${z.h}</div>`).join('')}</div><div class=row>${SH(ds).map(d=>`<div class=d data-k="${d.k}" data-s="${d.s||''}">${d.h}</div>`).join('')}</div>`);say(pt);let left=ds.filter(d=>zs.some(z=>z.k==d.k)).length;
+document.querySelectorAll('.d').forEach(el=>{let sx,sy,mv;el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;mv=0;el.classList.add('up')};
+el.onpointermove=e=>{if(!el.hasPointerCapture(e.pointerId))return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>8)mv=1;el.style.transform=`translate(${dx}px,${dy}px) scale(1.08)`};
+el.onpointerup=e=>{el.classList.remove('up');if(!mv){say(el.dataset.s);return}el.style.visibility='hidden';const t=document.elementFromPoint(e.clientX,e.clientY);el.style.visibility='';const z=t&&t.closest('.z');
+if(z&&z.dataset.k==el.dataset.k){z.classList.add('ok');z.insertAdjacentHTML('beforeend','<span class=m>'+el.innerHTML+'</span>');el.remove();if(--left<=0)win(z);else{chime();$('#msg').textContent='⭐ '+R(PR)}}else{el.style.transform='';oops(el)}};
+el.onpointercancel=()=>{el.style.transform='';el.classList.remove('up')}})}
+const pk=(pool,f)=>()=>pick(typeof pool=='function'?pool():pool,f);
+const sortG=()=>{const c=R([0,1,2]);let a,b,za,zb;
+if(c==0){a=FR;b=VG;za=['buah','🍎'];zb=['sayur','🥕']}else if(c==1){a=AN.slice(0,4);b=WT;za=['hewan darat','🌳'];zb=['hewan air','🌊']}else{const p=R(OB.slice(0,7).flat());const n=S.lv==1?1:2;const ds=[...Array(n)].flatMap(()=>[{k:'besar',h:vis(p[0],'110px'),s:'besar'},{k:'kecil',h:vis(p[0],'40px'),s:'kecil'}]);return dg('Mana yang besar? Mana yang kecil?',[{k:'besar',h:'<span class=lbl>🐘<br>besar</span>'},{k:'kecil',h:'<span class=lbl>🐭<br>kecil</span>'}],ds)}
+const n=S.lv==1?1:2,mk=(l,k)=>SH(l).slice(0,n).map(x=>({k,h:vis(x[0]),s:x[1]}));
+dg('Yuk, pilah ke tempatnya!',[{k:za[0],h:`<span class=lbl>${za[1]}<br>${za[0]}</span>`},{k:zb[0],h:`<span class=lbl>${zb[1]}<br>${zb[0]}</span>`}],[...mk(a,za[0]),...mk(b,zb[0])])};
+const colSort=()=>{const s=SH(CI).slice(0,S.lv+1);dg('Masukkan ke keranjang warna yang sama!',s.map(x=>({k:x[2],h:vis(x[3])})),s.map(x=>({k:x[2],h:vis(x[0]),s:x[1]})))};
+const matchG=(P,mode)=>()=>{const t=R(P),o=SH(P.filter(x=>x!==t)).slice(0,S.lv);dg(mode?'Mana anaknya? Seret ke induknya.':'Cari pasangannya! '+t[2],[{k:'x',h:vis(t[0])}],[{k:'x',h:vis(t[1]),s:t[3]},...o.map(x=>({k:'n',h:vis(x[1]),s:x[3]}))])};
+const shadow=()=>{const t=R(OB.flat().concat(AN)),o=SH(AN.concat(FR)).filter(x=>x[0]!=t[0]).slice(0,S.lv);dg('Cari bayangannya!',[{k:'x',h:`<span class=sh>${vis(t[0])}</span>`}],[{k:'x',h:vis(t[0]),s:t[1]},...o.map(x=>({k:'n',h:vis(x[0]),s:x[1]}))])};
+const shHole=()=>{const t=R(SHP),o=SH(SHP.filter(x=>x!==t)).slice(0,S.lv);dg('Masukkan '+t[1]+' ke lubangnya!',[{k:'x',h:`<span class=sh>${t[0]}</span>`}],[{k:'x',h:t[0],s:t[1]},...o.map(x=>({k:'n',h:x[0],s:x[1]}))])};
+const puz=()=>{const t=R(AN.concat(FR));dg('Susun gambar jadi satu!',[{k:'L',c:'sl',h:''},{k:'R',c:'sl',h:''}],[{k:'L',h:`<span class=hf><b>${t[0]}</b></span>`,s:t[1]},{k:'R',h:`<span class="hf r"><b>${t[0]}</b></span>`,s:t[1]}])};
+const count=()=>{const mx=S.lv==1?3:5,n=1+Math.random()*mx|0,e=R(['🍎','🐥','🎈','⭐','🐟','🍓']);let o=[n];while(o.length<S.lv+1)o.includes(1+Math.random()*mx|0)||o.push(1+Math.random()*mx|0);o=SH(o);
+show('Ada berapa? Hitung ya!',`<div class=row>${[...Array(n)].map((_,i)=>`<button class="card" data-c=${i} style="min-width:0">${vis(e)}</button>`).join('')}</div><div class=row>${o.map(x=>`<button class="card big" data-n=${x}>${x}</button>`).join('')}</div>`);say('Ada berapa? Hitung ya!');
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>say(W[b.dataset.c]));document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>b.dataset.n==n?win(b,W[n-1]):oops(b))};
+const animSnd=()=>pick(AN,t=>['Suara apa ini? Mana hewannya?',t[2]+'! Mana hewannya?',t[1]]);
+const G={colors:[pk(COL,t=>['Mana warna '+t[1]+'?']),colSort],objects:[pk(()=>R(OB),t=>['Mana '+t[1]+'?']),pk(()=>R(OB),t=>['Mana '+t[1]+'?']),shadow],shapes:[pk(SHP,t=>['Mana '+t[1]+'?']),shHole],counting:[count],matching:[matchG(PAIR),shadow,matchG(MB,1)],sorting:[sortG,colSort],puzzles:[puz],animals:[pk(AN,t=>['Mana '+t[1]+'?']),animSnd,matchG(MB,1)],body:[pk(BD,t=>['Mana '+t[1]+'?'])],daily:[pk(DY,t=>['Mana yang '+t[1]+'?'])]};
+const EX={colors:COL,objects:OB.flat(),shapes:SHP,counting:[1,2,3,4,5].map(n=>[`<b class=big>${n}</b>`,W[n-1]]),matching:PAIR.flatMap(p=>[[p[0],p[2]],[p[1],p[3]]]),sorting:FR.concat(VG,WT),puzzles:AN.concat(FR),animals:AN,body:BD,daily:DY};
+const CATS=[['colors','🎨','Colors','--p1'],['objects','🍎','Objects','--p5'],['shapes','🔷','Shapes','--p2'],['counting','🔢','Counting','--p3'],['matching','🔗','Matching','--p4'],['sorting','🧺','Sorting','--p1'],['puzzles','🧩','Puzzles','--p2'],['animals','🐶','Animals','--p3'],['body','🖐️','My Body','--p5'],['daily','🪥','Daily Activities','--p4']];
+function shell(l,r){$('#app').innerHTML=`<div class=bar><button class=ib id=hm>🏠</button>${l||''}<button class=ib id=sn>${S.snd?'🔊':'🔇'}</button></div><div class=main></div>`;$('#hm').onclick=home;$('#sn').onclick=()=>{S.snd=!S.snd;sv();$('#sn').textContent=S.snd?'🔊':'🔇';if(!S.snd)try{speechSynthesis.cancel()}catch(e){}}}
+function home(){clearTimeout(mt);cat=null;shell();const m=$('.main');m.innerHTML=`<div class=mascot id=mc>🧸</div><h1>JOJO’S LITTLE<br>MONTESSORI WORLD</h1><div class=lv>${[1,2,3].map(n=>`<button data-l=${n} class="${S.lv==n?'on':''}">${'⭐'.repeat(n)}</button>`).join('')}<button id=rn>🎲</button><button id=pa>⚙️</button></div><div class=grid>${CATS.map(c=>`<button class=t data-c=${c[0]} style="background:var(${c[3]})"><b>${c[1]}</b>${c[2]}</button>`).join('')}</div>`;
+m.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{S.lv=+b.dataset.l;sv();home()});m.querySelectorAll('.t').forEach(b=>b.onclick=()=>menu(b.dataset.c));$('#rn').onclick=()=>{cat=R(CATS)[0];cur=R(G[cat]);cur()};$('#mc').onclick=()=>say('Halo Jojo! Ayo bermain!');
+let h;$('#pa').onpointerdown=()=>h=setTimeout(parent,1000);$('#pa').onpointerup=()=>clearTimeout(h);$('#pa').onclick=()=>$('#pa').animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],300)}
+function menu(c){cat=c;const i=CATS.find(x=>x[0]==c);shell();$('.main').innerHTML=`<div class=mascot>${i[1]}</div><h1>${i[2]}</h1><button class="t" id=pl style="background:var(--p3);min-width:260px"><b>▶️</b>Main</button><button class="t" id=ex style="background:var(--p2);min-width:260px"><b>👀</b>Jelajah</button>`;$('#pl').onclick=()=>{shell();nxt()};$('#ex').onclick=()=>{shell();$('.main').innerHTML=`<div class=row>${EX[c].map((x,i)=>`<button class=ex data-i=${i}>${vis(x[0])}<span>${c=='colors'||c=='shapes'||c=='counting'?x[1]:x[1]}</span></button>`).join('')}</div>`;document.querySelectorAll('.ex').forEach(b=>b.onclick=()=>{const x=EX[c][b.dataset.i];say(x[1]+(x[2]&&c=='animals'?'. '+x[2]:''))})};say(i[2])}
+function parent(){const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class=bx><b>👨‍👩‍👧 Catatan Orang Tua</b><div>Waktu bermain total: ${Math.round(S.sec/60)} menit</div>${CATS.map(c=>`<div>${c[1]} ${c[2]}: ${S.st[c[0]]||0}× berhasil</div>`).join('')}<small>${S.log.slice(0,5).join('<br>')}</small><button class=bt id=rs>Hapus progres</button><button class=bt id=cl>Tutup</button></div>`;document.body.append(o);$('#cl').onclick=()=>o.remove();$('#rs').onclick=()=>{S.st={};S.log=[];S.sec=0;sv();o.remove()}}
+let rem=0;setInterval(()=>{if(document.hidden||!cat)return;S.sec++;rem++;if(rem==720){rem=0;const o=document.createElement('div');o.className='ov';o.innerHTML=`<div class=bx style="text-align:center"><div class=mascot>😴</div><b>Yuk, istirahat sebentar!</b><div>Waktunya minum dan bergerak bersama Bunda 🌿</div><button class=bt id=ok>Kembali ke menu</button><button class=bt id=ct style="background:var(--p5)">Lanjut sebentar</button></div>`;document.body.append(o);say('Yuk, istirahat sebentar, Sayang.');$('#ok').onclick=()=>{o.remove();home()};$('#ct').onclick=()=>o.remove()}if(S.sec%30==0)sv()},1000);
+document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('dblclick',e=>e.preventDefault());
+home();
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>

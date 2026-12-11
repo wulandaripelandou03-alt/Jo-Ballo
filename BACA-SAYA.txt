@@ -1,0 +1,9 @@
+CARA PASANG OFFLINE DI iPAD
+1. Unggah SEMUA file di folder ini ke hosting HTTPS gratis (wajib HTTPS):
+   - Netlify Drop (app.netlify.com/drop): seret folder, selesai.
+   - atau Cloudflare Pages / GitHub Pages.
+2. Buka alamatnya di Safari iPad SATU KALI saat online, tunggu 10 detik.
+3. Bagikan -> Tambah ke Layar Utama.
+4. Buka dari ikon Home Screen. Setelah itu berjalan tanpa internet.
+5. Untuk suara Indonesia offline: Pengaturan -> Aksesibilitas -> Konten Terucap -> Suara -> Indonesia, unduh.
+Jika ada pembaruan, ubah V='jojo-v1' di sw.js menjadi jojo-v2.
